@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مهند - لاعب Mobile Legends محترف</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Changa:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0a0e1a;
+            --bg-secondary: #151b2e;
+            --bg-card: #1a2235;
+            --gold: #ffc947;
+            --gold-dark: #d4a438;
+            --red-glow: #ff3366;
+            --text-primary: #ffffff;
+            --text-secondary: #a0aec0;
+            --gradient-gold: linear-gradient(135deg, #ffd700 0%, #ffb347 100%);
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(180deg, #0f1523 0%, #1a2235 100%);
+            padding: 3rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 201, 71, 0.1) 0%, transparent 70%);
+            animation: headerGlow 8s ease-in-out infinite;
+        }
+
+        @keyframes headerGlow {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(20px, 20px); }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .player-name {
+            font-family: 'Changa', sans-serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 800;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(255, 201, 71, 0.3);
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .player-id {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            color: var(--text-secondary);
+            letter-spacing: 0.15em;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 4rem 0;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .section-title {
+            font-family: 'Changa', sans-serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+            color: var(--gold);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: var(--gradient-gold);
+            margin: 1rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* Profile Cards Grid */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid transparent;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 20px;
+            padding: 3px;
+            background: var(--gradient-gold);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            right: 3px;
+            bottom: 3px;
+            border-radius: 17px;
+            background: linear-gradient(45deg, 
+                rgba(255, 51, 102, 0.15) 0%, 
+                transparent 20%, 
+                transparent 40%,
+                rgba(255, 51, 102, 0.15) 50%,
+                transparent 60%,
+                transparent 80%,
+                rgba(255, 51, 102, 0.15) 100%);
+            background-size: 200% 200%;
+            animation: auroraBorder 4s linear infinite;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        @keyframes auroraBorder {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+
+        .stat-card:hover::after {
+            opacity: 1;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(255, 51, 102, 0.3);
+        }
+
+        .stat-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 80px;
+        }
+
+        .stat-icon img {
+            filter: drop-shadow(0 4px 8px rgba(255, 201, 71, 0.3));
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover .stat-icon img {
+            transform: scale(1.1);
+        }
+
+        .stat-value {
+            font-family: 'Changa', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Hero Cards */
+        .hero-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .hero-card {
+            background: var(--bg-card);
+            border-radius: 25px;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid transparent;
+        }
+
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 25px;
+            padding: 3px;
+            background: var(--gradient-gold);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .hero-card::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            right: 3px;
+            bottom: 3px;
+            border-radius: 22px;
+            background: linear-gradient(45deg, 
+                rgba(255, 51, 102, 0.15) 0%, 
+                transparent 20%, 
+                transparent 40%,
+                rgba(255, 51, 102, 0.15) 50%,
+                transparent 60%,
+                transparent 80%,
+                rgba(255, 51, 102, 0.15) 100%);
+            background-size: 200% 200%;
+            animation: auroraBorder 4s linear infinite;
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+        }
+
+        .hero-card:hover::before {
+            opacity: 1;
+        }
+
+        .hero-card:hover::after {
+            opacity: 1;
+        }
+
+        .hero-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 25px 70px rgba(255, 51, 102, 0.4);
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .hero-card:hover .hero-image {
+            transform: scale(1.1);
+        }
+
+        .hero-info {
+            padding: 2rem;
+            background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
+        }
+
+        .hero-name {
+            font-family: 'Changa', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .hero-winrate {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        .hero-matches {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-item {
+            text-align: center;
+            padding: 2rem;
+            background: var(--bg-card);
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 20px;
+            padding: 3px;
+            background: var(--gradient-gold);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .contact-item::after {
+            content: '';
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            right: 3px;
+            bottom: 3px;
+            border-radius: 17px;
+            background: linear-gradient(45deg, 
+                rgba(255, 51, 102, 0.15) 0%, 
+                transparent 20%, 
+                transparent 40%,
+                rgba(255, 51, 102, 0.15) 50%,
+                transparent 60%,
+                transparent 80%,
+                rgba(255, 51, 102, 0.15) 100%);
+            background-size: 200% 200%;
+            animation: auroraBorder 4s linear infinite;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .contact-item:hover::before {
+            opacity: 1;
+        }
+
+        .contact-item:hover::after {
+            opacity: 1;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(255, 51, 102, 0.3);
+        }
+
+        .contact-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-icon svg {
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+        }
+
+        .contact-item:hover .contact-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .contact-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 1rem;
+            display: block;
+            margin-top: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .contact-link:hover {
+            color: var(--gold);
+        }
+
+        .whatsapp-number {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+            direction: ltr;
+            letter-spacing: 0.05em;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            text-align: center;
+            color: var(--text-secondary);
+            border-top: 2px solid var(--gold);
+            margin-top: 4rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 2rem 0;
+            }
+        }
+
+        /* Animation Delays for Stagger Effect */
+        .stat-card:nth-child(1) { animation: fadeInUp 0.6s ease-out 0.1s both; }
+        .stat-card:nth-child(2) { animation: fadeInUp 0.6s ease-out 0.2s both; }
+        .stat-card:nth-child(3) { animation: fadeInUp 0.6s ease-out 0.3s both; }
+        .stat-card:nth-child(4) { animation: fadeInUp 0.6s ease-out 0.4s both; }
+
+        .hero-card:nth-child(1) { animation: fadeInUp 0.6s ease-out 0.2s both; }
+        .hero-card:nth-child(2) { animation: fadeInUp 0.6s ease-out 0.4s both; }
+        .hero-card:nth-child(3) { animation: fadeInUp 0.6s ease-out 0.6s both; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="player-name">مهند</h1>
+            <p class="player-id">ID: 1234567890</p>
+        </div>
+    </header>
+
+    <!-- Profile Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">الملف الشخصي</h2>
+            <div class="profile-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <img src="https://i.imgur.com/YvJZQhH.png" alt="Immortal Rank" style="width: 80px; height: 80px; object-fit: contain;">
+                    </div>
+                    <div class="stat-value">إيمورتال</div>
+                    <div class="stat-label">أعلى رتبة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <img src="https://i.imgur.com/9Xh4K2L.png" alt="Jungler Role" style="width: 80px; height: 80px; object-fit: contain;">
+                    </div>
+                    <div class="stat-value">جنقل</div>
+                    <div class="stat-label">الدور الرئيسي</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-value">66%</div>
+                    <div class="stat-label">نسبة الفوز</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚔️</div>
+                    <div class="stat-value">4000</div>
+                    <div class="stat-label">عدد المباريات</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Heroes Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">أبطالي المفضلين</h2>
+            <div class="hero-grid">
+                <div class="hero-card">
+                    <img src="https://static.wikia.nocookie.net/mobile-legends/images/e/e4/Hero741-portrait.png" alt="سويو" class="hero-image" onerror="this.src='https://wallpaperaccess.com/full/2645789.jpg'">
+                    <div class="hero-info">
+                        <h3 class="hero-name">سويو (Zilong)</h3>
+                        <div class="hero-stats">
+                            <span class="hero-winrate">77%</span>
+                            <span class="hero-matches">1400 مباراة</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-card">
+                    <img src="https://static.wikia.nocookie.net/mobile-legends/images/8/8e/Hero1241-portrait.png" alt="نولان" class="hero-image" onerror="this.src='https://i.pinimg.com/originals/aa/42/c9/aa42c9f8e5f0f8e5f0f8e5f0f8e5f0f8.jpg'">
+                    <div class="hero-info">
+                        <h3 class="hero-name">نولان (Nolan)</h3>
+                        <div class="hero-stats">
+                            <span class="hero-winrate">80%</span>
+                            <span class="hero-matches">1700 مباراة</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-card">
+                    <img src="https://static.wikia.nocookie.net/mobile-legends/images/7/74/Hero871-portrait.png" alt="كاجا" class="hero-image" onerror="this.src='https://wallpaperaccess.com/full/4467890.jpg'">
+                    <div class="hero-info">
+                        <h3 class="hero-name">كاجا (Kaja)</h3>
+                        <div class="hero-stats">
+                            <span class="hero-winrate">60%</span>
+                            <span class="hero-matches">1220 مباراة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">تواصل معي</h2>
+            <div class="contact-grid">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 48 48" width="60" height="60">
+                            <path fill="#25D366" d="M24,2C11.3,2,1,12.3,1,25c0,4.1,1.1,8.1,3.1,11.6L2,47l10.7-2.9c3.4,1.9,7.2,2.9,11.3,2.9 C36.7,47,47,36.7,47,24S36.7,2,24,2z"/>
+                            <path fill="#FFFFFF" d="M35.5,32.9c-0.5,1.4-2.9,2.6-4.1,2.7c-1.1,0.1-1.1,0.8-6.9-1.4c-7-2.7-11.5-9.8-11.8-10.3 c-0.3-0.5-2.5-3.3-2.5-6.3s1.6-4.5,2.1-5.1c0.6-0.6,1.2-0.8,1.6-0.8c0.4,0,0.8,0,1.2,0c0.4,0,0.9-0.1,1.4,1.1 c0.5,1.2,1.7,4.1,1.8,4.4c0.1,0.3,0.2,0.6,0,1c-0.1,0.4-0.3,0.6-0.5,0.9c-0.3,0.3-0.6,0.6-0.8,0.8c-0.3,0.3-0.6,0.6-0.2,1.1 c0.3,0.5,1.5,2.5,3.3,4c2.3,2,4.2,2.7,4.8,3c0.5,0.2,0.8,0.2,1.1-0.1c0.3-0.4,1.3-1.5,1.6-2c0.3-0.5,0.7-0.4,1.1-0.3 c0.5,0.2,3,1.4,3.5,1.7c0.5,0.2,0.9,0.4,1,0.6C36,30.6,36,31.5,35.5,32.9z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-label">واتساب</div>
+                    <div class="whatsapp-number">+218912588630</div>
+                </div>
+                <a href="https://www.facebook.com/share/16jmyTaAcV/" target="_blank" class="contact-item" style="text-decoration: none;">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 48 48" width="60" height="60">
+                            <path fill="#1877F2" d="M24,4C12.95,4,4,12.95,4,24c0,9.98,7.33,18.25,16.91,19.73V29.25h-5.09v-5.25h5.09v-4 c0-5.02,2.99-7.8,7.57-7.8c2.19,0,4.48,0.39,4.48,0.39v4.92h-2.52c-2.49,0-3.26,1.54-3.26,3.13v3.76h5.55l-0.89,5.25h-4.66 v14.48C36.67,42.25,44,33.98,44,24C44,12.95,35.05,4,24,4z"/>
+                            <path fill="#FFFFFF" d="M31.18,29.25l0.89-5.25h-5.55v-3.76c0-1.59,0.78-3.13,3.26-3.13h2.52v-4.92 c0,0-2.29-0.39-4.48-0.39c-4.58,0-7.57,2.78-7.57,7.8v4h-5.09v5.25h5.09v14.48c1.02,0.16,2.06,0.25,3.13,0.25 c1.07,0,2.11-0.09,3.13-0.25V29.25H31.18z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-label">فيسبوك</div>
+                    <span class="contact-link">تابعني على فيسبوك</span>
+                </a>
+                <a href="https://www.instagram.com/urxmd?igsh=MTFzOTl1cjJvNWlzZw==" target="_blank" class="contact-item" style="text-decoration: none;">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 48 48" width="60" height="60">
+                            <radialGradient id="instagramGradient" cx="19.38" cy="42.035" r="44.899" gradientUnits="userSpaceOnUse">
+                                <stop offset="0" style="stop-color:#FD5"/>
+                                <stop offset=".328" style="stop-color:#FF543F"/>
+                                <stop offset=".348" style="stop-color:#FC5245"/>
+                                <stop offset=".504" style="stop-color:#E64771"/>
+                                <stop offset=".643" style="stop-color:#D53E91"/>
+                                <stop offset=".761" style="stop-color:#CC39A4"/>
+                                <stop offset=".841" style="stop-color:#C837AB"/>
+                            </radialGradient>
+                            <path fill="url(#instagramGradient)" d="M34.017,41.99l-20,0.019c-4.4,0.004-8.003-3.592-8.008-7.992l-0.019-20 c-0.004-4.4,3.592-8.003,7.992-8.008l20-0.019c4.4-0.004,8.003,3.592,8.008,7.992l0.019,20 C42.014,38.383,38.417,41.986,34.017,41.99z"/>
+                            <path fill="#FFF" d="M24,31c-3.859,0-7-3.14-7-7s3.141-7,7-7s7,3.14,7,7S27.859,31,24,31z M24,19c-2.757,0-5,2.243-5,5 s2.243,5,5,5s5-2.243,5-5S26.757,19,24,19z"/>
+                            <circle fill="#FFF" cx="31.5" cy="16.5" r="1.5"/>
+                            <path fill="#FFF" d="M30,37H18c-3.859,0-7-3.14-7-7V18c0-3.86,3.141-7,7-7h12c3.859,0,7,3.14,7,7v12 C37,33.86,33.859,37,30,37z M18,13c-2.757,0-5,2.243-5,5v12c0,2.757,2.243,5,5,5h12c2.757,0,5-2.243,5-5V18c0-2.757-2.243-5-5-5H18z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-label">انستغرام</div>
+                    <span class="contact-link">تابعني على انستغرام</span>
+                </a>
+                <a href="https://youtube.com/@urxmd1?si=5WA0pJV1-WjjLzxE" target="_blank" class="contact-item" style="text-decoration: none;">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 48 48" width="60" height="60">
+                            <path fill="#FF3D00" d="M43.2,33.9c-0.4,2.1-2.1,3.7-4.2,4c-3.3,0.5-8.8,1.1-15,1.1c-6.1,0-11.6-0.6-15-1.1c-2.1-0.3-3.8-1.9-4.2-4C4.4,31.6,4,28.2,4,24c0-4.2,0.4-7.6,0.8-9.9c0.4-2.1,2.1-3.7,4.2-4C12.3,9.6,17.8,9,24,9c6.2,0,11.6,0.6,15,1.1c2.1,0.3,3.8,1.9,4.2,4c0.4,2.3,0.9,5.7,0.9,9.9C44,28.2,43.6,31.6,43.2,33.9z"/>
+                            <path fill="#FFF" d="M20 31L20 17 32 24z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-label">يوتيوب</div>
+                    <span class="contact-link">شاهد قناتي</span>
+                </a>
+                <a href="https://www.tiktok.com/@urxmd?_r=1&_t=ZS-93YIgufnxEw" target="_blank" class="contact-item" style="text-decoration: none;">
+                    <div class="contact-icon">
+                        <svg viewBox="0 0 48 48" width="60" height="60">
+                            <path fill="#000000" d="M38.0072021,11.4366741 C36.0752439,9.62764149 34.9262384,7.10892578 34.9262384,4.32526145 L34.9262384,3.19748113 L28.4607729,3.19748113 L28.4607729,28.8119266 C28.4607729,31.5788029 26.2035031,33.8270003 23.4226291,33.8270003 C20.641755,33.8270003 18.3844852,31.5788029 18.3844852,28.8119266 C18.3844852,26.0702785 20.6043498,23.841347 23.3478185,23.7967318 L23.3478185,17.3312664 C17.0993739,17.3836134 12.0119648,22.4962226 12.0119648,28.8119266 C12.0119648,35.1528589 17.1367791,40.2656681 23.4226291,40.2656681 C29.7084791,40.2656681 34.8332934,35.1528589 34.8332934,28.8119266 L34.8332934,15.2507663 C37.0911316,16.8933953 39.8682016,17.8587511 42.8880076,17.8587511 L42.8880076,11.3932857 C41.1772853,11.3932857 39.5346563,10.9634485 38.0072021,11.4366741 Z"/>
+                            <path fill="#00F2EA" d="M36.5814894,9.94034309 C34.8707672,8.32771413 33.9054114,6.10784951 33.9054114,3.65881968 L33.9054114,2.71346392 L28.4607729,2.71346392 L28.4607729,28.3278893 C28.4607729,30.8843264 26.4166858,32.9284135 23.8602487,32.9284135 C21.3038116,32.9284135 19.2597245,30.8843264 19.2597245,28.3278893 C19.2597245,25.7966804 21.2664064,23.7647651 23.797249,23.7201499 L23.797249,18.2755114 C18.5228958,18.327124 14.2485459,22.6261211 14.2485459,27.9258024 C14.2485459,33.2503119 18.5604009,37.5492826 23.8849959,37.5492826 C29.209591,37.5492826 33.521446,33.2503119 33.521446,27.9258024 L33.521446,15.5637038 C35.5655331,16.9935271 38.0819577,17.827019 40.827932,17.827019 L40.827932,12.3823806 C39.3006042,12.3823806 37.8452961,11.9900485 36.5814894,9.94034309 Z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-label">تيك توك</div>
+                    <span class="contact-link">تابعني على تيك توك</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2024 مهند - لاعب Mobile Legends محترف</p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">جميع الحقوق محفوظة</p>
+    </footer>
+</body>
+</html>
